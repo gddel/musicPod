@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网易云音乐播放器</title>
+    <link rel="stylesheet" href="style_netease.css">
+</head>
+<body>
+    <div class="player-container">
+        <!-- 背景层 -->
+        <div class="background">
+            <div class="background-overlay"></div>
+            <img src="tu/bizhi.jpg" alt="背景图片">
+        </div>
+        
+        <!-- 播放器主体 -->
+        <div class="netease-player">
+            <!-- 顶部导航 -->
+            <div class="top-nav">
+                <div class="logo">
+                    <svg width="30" height="30" viewBox="0 0 1024 1024" fill="#e60026">
+                        <path d="M974.4 512c0 69.6-30.4 133.6-80.8 178.4-10 8.8-24.8 9.6-35.2 1.6-10.4-8-11.2-22.4-2.4-32.8 40.8-44.8 65.6-105.6 65.6-166.4s-24.8-122.4-65.6-166.4c-8.8-10.4-8-24.8 1.6-35.2 10.4-8 24.8-8.8 35.2-1.6 50.4 44.8 80.8 108.8 80.8 178.4zm-328-330.4c0-4 3.2-6.4 6.4-6.4h44.8c3.2 0 6.4 2.4 6.4 6.4v134.4h134.4c3.2 0 6.4 3.2 6.4 6.4s-2.4 6.4-6.4 6.4H660v134.4c0 3.2-2.4 6.4-6.4 6.4s-6.4-3.2-6.4-6.4V336.8H530.4c-3.2 0-6.4-2.4-6.4-6.4s3.2-6.4 6.4-6.4h134.4V176c0-3.2 2.4-6.4 6.4-6.4s6.4 2.4 6.4 6.4v134.4h134.4c3.2 0 6.4 3.2 6.4 6.4s-2.4 6.4-6.4 6.4H762.4V336c0 3.2-2.4 6.4-6.4 6.4s-6.4-3.2-6.4-6.4V208h-44.8c-3.2 0-6.4-2.4-6.4-6.4zm-294.4 0c0-4 3.2-6.4 6.4-6.4h44.8c3.2 0 6.4 2.4 6.4 6.4v134.4h134.4c3.2 0 6.4 3.2 6.4 6.4s-2.4 6.4-6.4 6.4H480v134.4c0 3.2-2.4 6.4-6.4 6.4s-6.4-3.2-6.4-6.4V336.8H350.4c-3.2 0-6.4-2.4-6.4-6.4s3.2-6.4 6.4-6.4h134.4V176c0-3.2 2.4-6.4 6.4-6.4s6.4 2.4 6.4 6.4v134.4h134.4c3.2 0 6.4 3.2 6.4 6.4s-2.4 6.4-6.4 6.4H576V336c0 3.2-2.4 6.4-6.4 6.4s-6.4-3.2-6.4-6.4V208h-44.8c-3.2 0-6.4-2.4-6.4-6.4zm-160 670.4h44.8V582.4c0-4 3.2-6.4 6.4-6.4h339.2c3.2 0 6.4 2.4 6.4 6.4v264h44.8c3.2 0 6.4-2.4 6.4-6.4V582.4c0-30.4-24.8-55.2-55.2-55.2H320c-30.4 0-55.2 24.8-55.2 55.2v264c0 3.2 2.4 6.4 6.4 6.4zm-254.4-160c0-4 3.2-6.4 6.4-6.4h44.8c3.2 0 6.4 2.4 6.4 6.4v134.4h134.4c3.2 0 6.4 3.2 6.4 6.4s-2.4 6.4-6.4 6.4H134.4V691.2c0-3.2-2.4-6.4-6.4-6.4s-6.4 3.2-6.4 6.4v134.4h-44.8c-3.2 0-6.4-2.4-6.4-6.4s2.4-6.4 6.4-6.4h44.8V595.2c0-3.2-2.4-6.4-6.4-6.4s-6.4 3.2-6.4 6.4v134.4h-44.8c-3.2 0-6.4-2.4-6.4-6.4s2.4-6.4 6.4-6.4h44.8V499.2c0-3.2-2.4-6.4-6.4-6.4s-6.4 3.2-6.4 6.4v134.4h-44.8c-3.2 0-6.4-2.4-6.4-6.4s2.4-6.4 6.4-6.4h44.8V403.2c0-3.2-2.4-6.4-6.4-6.4s-6.4 3.2-6.4 6.4v134.4H10.4c-3.2 0-6.4-2.4-6.4-6.4s2.4-6.4 6.4-6.4h44.8V307.2c0-116 94.4-210.4 210.4-210.4s210.4 94.4 210.4 210.4V512h-44.8V307.2c0-66.4-53.6-120.8-120.8-120.8S166.4 240.8 166.4 307.2v294.4z"/>
+                    </svg>
+                    <span>网易云音乐</span>
+                </div>
+                <div class="nav-items">
+                    <a href="#" class="nav-item active">黄鸿源</a>
+                    <a href="#" class="nav-item">25216950526</a>
+                    <a href="#" class="nav-item">排行榜</a>
+                </div>
+            </div>
+            
+            <!-- 主内容区 -->
+            <div class="main-content">
+                <!-- 左侧歌曲列表 -->
+                <div class="song-list">
+                    <div class="list-header">
+                        <h2>播放列表</h2>
+                        <span class="list-count">共 <span id="songCount">4</span> 首</span>
+                    </div>
+                    <div class="songs-container">
+                        <ul class="songs" id="songList">
+                            <!-- 歌曲列表将由JS动态生成 -->
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 右侧播放控制区 -->
+                <div class="play-area">
+                    <!-- 专辑封面 -->
+                    <div class="album-section">
+                        <div class="album-cover-wrapper">
+                            <div class="album-cover">
+                                <img src="tu/hcy.jpg" alt="专辑封面" id="currentAlbum">
+                                <div class="cover-overlay">
+                                    <div class="play-icon">
+                                        <svg width="80" height="80" viewBox="0 0 24 24" fill="#fff">
+                                            <polygon points="5 3 19 12 5 21 5 3"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="vinyl-ring"></div>
+                        </div>
+                        
+                        <!-- 歌曲信息 -->
+                        <div class="song-details">
+                            <h1 id="currentTitle">国王与乞丐</h1>
+                            <p class="artist" id="currentArtist">华晨宇</p>
+                            <div class="song-meta">
+                                <span class="album-name" id="currentAlbumName">异类</span>
+                                <span class="song-duration" id="currentDuration">04:22</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 播放控制 -->
+                    <div class="play-controls">
+                        <!-- 进度条 -->
+                        <div class="progress-section">
+                            <span class="time" id="currentTime">00:00</span>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar">
+                                    <div class="progress" id="progressBar"></div>
+                                    <div class="progress-handle"></div>
+                                </div>
+                            </div>
+                            <span class="time" id="totalTime">04:22</span>
+                        </div>
+                        
+                        <!-- 控制按钮 -->
+                        <div class="controls">
+                            <button class="control-btn" id="shuffleBtn">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 3h5v5"/>
+                                    <path d="M4 21h5v-5"/>
+                                    <path d="M10.59 4.59l-6 6"/>
+                                    <path d="M13.41 19.41l6-6"/>
+                                    <path d="M17 17h-4v-4"/>
+                                </svg>
+                            </button>
+                            <button class="control-btn" id="prevBtn">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 15l-6-6-6 6"/>
+                                    <path d="M6 15v-6"/>
+                                </svg>
+                            </button>
+                            <button class="control-btn play-btn" id="playBtn">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="5 3 19 12 5 21 5 3"/>
+                                </svg>
+                            </button>
+                            <button class="control-btn" id="nextBtn">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M6 15l6-6 6 6"/>
+                                    <path d="M18 15v-6"/>
+                                </svg>
+                            </button>
+                            <button class="control-btn" id="repeatBtn">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7"/>
+                                    <path d="M18.36 6.64a9 9 0 0 1 0 7.07"/>
+                                    <path d="M12 18h5v-5"/>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <!-- 音量控制 -->
+                        <div class="volume-control">
+                            <button class="volume-btn" id="volumeBtn">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                                </svg>
+                            </button>
+                            <div class="volume-bar">
+                                <div class="volume-progress" id="volumeProgress"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 音频元素 -->
+    <audio id="audioPlayer"></audio>
+    
+    <!-- JavaScript -->
+    <script src="script_netease.js"></script>
+</body>
+</html>

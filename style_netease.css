@@ -1,0 +1,558 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+    background-color: #121212;
+    color: #fff;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.player-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 背景层 */
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(30px) brightness(0.3);
+    transition: all 0.5s ease;
+}
+
+.background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(20, 20, 20, 0.9) 100%);
+    backdrop-filter: blur(10px);
+}
+
+/* 网易云播放器主体 */
+.netease-player {
+    width: 90%;
+    height: 90%;
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* 顶部导航 */
+.top-nav {
+    height: 60px;
+    background: rgba(15, 15, 15, 0.98);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    gap: 40px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #e60026;
+}
+
+.nav-items {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #aaa;
+    font-size: 16px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-item.active {
+    color: #e60026;
+    background: rgba(230, 0, 38, 0.2);
+}
+
+/* 主内容区 */
+.main-content {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+/* 左侧歌曲列表 */
+.song-list {
+    width: 350px;
+    background: rgba(15, 15, 15, 0.9);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.list-header {
+    padding: 20px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.list-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.list-count {
+    font-size: 14px;
+    color: #999;
+}
+
+.songs-container {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.songs {
+    list-style: none;
+}
+
+.songs li {
+    padding: 15px 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.songs li:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.songs li.active {
+    background: rgba(230, 0, 38, 0.2);
+}
+
+.songs li.active .song-title {
+    color: #e60026;
+}
+
+.song-number {
+    width: 20px;
+    font-size: 14px;
+    color: #999;
+    text-align: center;
+}
+
+.song-info {
+    flex: 1;
+}
+
+.song-title {
+    font-size: 16px;
+    margin-bottom: 3px;
+    transition: color 0.3s ease;
+}
+
+.song-artist {
+    font-size: 13px;
+    color: #999;
+}
+
+.song-duration {
+    font-size: 14px;
+    color: #999;
+    min-width: 50px;
+    text-align: right;
+}
+
+/* 右侧播放控制区 */
+.play-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 专辑封面 */
+.album-section {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.album-cover-wrapper {
+    position: relative;
+}
+
+.album-cover {
+    width: 300px;
+    height: 300px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.album-cover:hover {
+    transform: scale(1.02);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
+}
+
+.album-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cover-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.album-cover:hover .cover-overlay {
+    opacity: 1;
+}
+
+.play-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: scale(0.8);
+    transition: all 0.3s ease;
+}
+
+.cover-overlay:hover .play-icon {
+    transform: scale(1);
+    background: rgba(230, 0, 38, 0.9);
+}
+
+.vinyl-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 320px;
+    height: 320px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+}
+
+/* 歌曲信息 */
+.song-details {
+    max-width: 500px;
+}
+
+.song-details h1 {
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.artist {
+    font-size: 18px;
+    color: #999;
+    margin-bottom: 20px;
+}
+
+.song-meta {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    color: #777;
+}
+
+/* 播放控制 */
+.play-controls {
+    width: 100%;
+    max-width: 800px;
+}
+
+/* 进度条 */
+.progress-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.time {
+    font-size: 14px;
+    color: #999;
+    min-width: 55px;
+}
+
+.progress-bar-container {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    position: relative;
+    cursor: pointer;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(90deg, #e60026, #ff334c);
+    border-radius: 4px;
+    transition: width 0.1s ease;
+    position: relative;
+}
+
+.progress-handle {
+    position: absolute;
+    top: 50%;
+    right: -6px;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.progress-bar-container:hover .progress-handle {
+    opacity: 1;
+}
+
+.progress-handle:hover {
+    transform: translateY(-50%) scale(1.2);
+}
+
+/* 控制按钮 */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.control-btn {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+}
+
+.control-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.1);
+}
+
+.play-btn {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #e60026, #ff334c);
+    border-radius: 50%;
+    color: #ffffff;
+    box-shadow: 0 8px 25px rgba(230, 0, 38, 0.4);
+}
+
+.play-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 35px rgba(230, 0, 38, 0.6);
+}
+
+/* 音量控制 */
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: center;
+}
+
+.volume-btn {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 8px;
+}
+
+.volume-btn:hover {
+    color: #fff;
+}
+
+.volume-bar {
+    width: 100px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    position: relative;
+    cursor: pointer;
+}
+
+.volume-progress {
+    height: 100%;
+    background: #fff;
+    border-radius: 2px;
+    width: 70%;
+    transition: width 0.1s ease;
+}
+
+/* 滚动条样式 */
+.songs-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.songs-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.songs-container::-webkit-scrollbar-thumb {
+    background: rgba(230, 0, 38, 0.6);
+    border-radius: 3px;
+}
+
+.songs-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(230, 0, 38, 0.8);
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .album-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+    
+    .song-details h1 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 900px) {
+    .main-content {
+        flex-direction: column;
+    }
+    
+    .song-list {
+        width: 100%;
+        height: 200px;
+    }
+    
+    .play-area {
+        padding: 20px;
+    }
+    
+    .album-cover {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .vinyl-ring {
+        width: 270px;
+        height: 270px;
+    }
+}
+
+@media (max-width: 600px) {
+    .top-nav {
+        padding: 0 20px;
+        gap: 20px;
+    }
+    
+    .nav-items {
+        gap: 15px;
+    }
+    
+    .album-cover {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .vinyl-ring {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .song-details h1 {
+        font-size: 24px;
+    }
+    
+    .controls {
+        gap: 15px;
+    }
+    
+    .play-btn {
+        width: 60px;
+        height: 60px;
+    }
+}
